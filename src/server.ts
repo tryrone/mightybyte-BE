@@ -127,21 +127,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-/**
- * GET /stats - Statistics endpoint (for debugging)
- */
-app.get("/stats", (req, res) => {
-  res.json({
-    totalMappings: urlService.getAllMappings().length,
-    connectedClients: sseService.getConnectedClients(),
-    mappings: urlService.getAllMappings().map((m) => ({
-      shortCode: m.shortCode,
-      originalUrl: m.originalUrl,
-      createdAt: m.createdAt,
-    })),
-  });
-});
-
 // Error handling middleware
 app.use(
   (
@@ -175,15 +160,6 @@ async function startServer() {
     // Start HTTP server
     app.listen(HTTP_PORT, () => {
       console.log(`HTTP Server running on port ${HTTP_PORT}`);
-      console.log(
-        `SSE endpoint available at http://localhost:${HTTP_PORT}/events`
-      );
-      console.log(
-        `Health check available at http://localhost:${HTTP_PORT}/health`
-      );
-      console.log(
-        `Statistics available at http://localhost:${HTTP_PORT}/stats`
-      );
     });
   } catch (error) {
     console.error("Error starting server:", error);
